@@ -1,0 +1,31 @@
+{
+	"folders": [
+		{
+			"name": "External apps/All in One Updates App",
+			"path": "C:/Users/Used/.retool-vscode-extension/httpsglobalworkspace_retool_com/apps/efa871f2-089f-11f0-bdd0-8f3745dcd346"
+		},
+		{
+			"name": "External apps/All in One Updates App",
+			"path": "C:/Users/Used/.retool-vscode-extension/httpsglobalworkspace_retool_com/apps/efa871f2-089f-11f0-bdd0-8f3745dcd346"
+		},
+		{
+			"name": "all in one",
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.exclude": {
+			"**/.git": true,
+			"**/.svn": true,
+			"**/.hg": true,
+			"**/.DS_Store": true,
+			"**/Thumbs.db": true,
+			"**/.retool_types/**": true,
+			"**/*tsconfig.json": true,
+			".cache": true,
+			"retool.config.json": true
+		},
+		"liveServer.settings.multiRootWorkspaceName": "all in one",
+		"liveServer.settings.port": 5501
+	}
+}

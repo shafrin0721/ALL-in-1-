@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meetings - All In One App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .meetings-container { max-width: 1000px; margin: 2rem auto; background: #fff; border-radius: 14px; box-shadow: 0 2px 16px #0001; padding: 2rem; }
+    .meetings-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .meetings-header h2 { margin: 0; }
+    .calendar-view { display: flex; gap: 2rem; }
+    .calendar { flex: 2; }
+    .calendar table { width: 100%; border-collapse: collapse; }
+    .calendar th, .calendar td { padding: 0.7rem; text-align: center; border: 1px solid #eee; }
+    .calendar th { background: #f4f6f8; }
+    .calendar .today { background: #3f3dff; color: #fff; border-radius: 6px; }
+    .upcoming-events { flex: 1; }
+    .upcoming-events h3 { margin-bottom: 1rem; }
+    .upcoming-events ul { list-style: none; padding: 0; }
+    .upcoming-events li { background: #f4f6f8; border-radius: 8px; padding: 0.7rem 1rem; margin-bottom: 1rem; }
+    .upcoming-events .event-title { font-weight: 600; }
+    .upcoming-events .event-time { color: #888; font-size: 0.95rem; }
+  </style>
+</head>
+<body style="background:#181924;">
+  <div class="meetings-container">
+    <div class="meetings-header">
+      <div style="display:flex;align-items:center;gap:1.2rem;">
+        <img src="assets/Logo.png" alt="Logo" style="height:38px;">
+        <h2 style="margin:0;font-size:1.5rem;font-weight:700;color:#23223a;">Meetings</h2>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <a href="https://calendar.google.com" target="_blank" style="background:#fff;border:1.5px solid #3f3dff;color:#3f3dff;font-weight:600;padding:0.5rem 1.2rem;border-radius:6px;text-decoration:none;transition:background 0.2s;">Sync with Google Calendar</a>
+        <button style="background:#3f3dff;color:#fff;border:none;border-radius:6px;padding:0.5rem 1.2rem;font-weight:600;cursor:pointer;">+ Schedule Meeting</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:2rem;">
+      <button style="background:#f4f6f8;color:#23223a;border:none;border-radius:6px;padding:0.5rem 1.2rem;font-weight:600;cursor:pointer;">Daily</button>
+      <button style="background:#3f3dff;color:#fff;border:none;border-radius:6px;padding:0.5rem 1.2rem;font-weight:600;cursor:pointer;">Weekly</button>
+      <button style="background:#f4f6f8;color:#23223a;border:none;border-radius:6px;padding:0.5rem 1.2rem;font-weight:600;cursor:pointer;">Monthly</button>
+    </div>
+    <div class="calendar-view">
+      <div class="calendar" style="background:#f9fafe;border-radius:12px;padding:1.2rem;box-shadow:0 2px 12px #0001;">
+        <table>
+          <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+          <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+          <tr><td>6</td><td>7</td><td>8</td><td class="today">9</td><td>10</td><td>11</td><td>12</td></tr>
+          <tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+          <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+          <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+        </table>
+      </div>
+      <div class="upcoming-events" style="background:#f9fafe;border-radius:12px;padding:1.2rem;box-shadow:0 2px 12px #0001;">
+        <h3 style="margin-bottom:1.2rem;font-size:1.1rem;font-weight:700;color:#23223a;">Upcoming Events</h3>
+        <ul style="padding:0;list-style:none;">
+          <li style="background:#fff;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.2rem;box-shadow:0 2px 8px #0001;display:flex;align-items:center;gap:1rem;">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alex" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <div style="flex:1;">
+              <div class="event-title" style="font-weight:600;color:#23223a;">Team Meeting</div>
+              <div class="event-time" style="color:#888;font-size:0.95rem;">10:00 AM - 11:00 AM</div>
+              <a href="https://calendar.google.com" target="_blank" style="color:#3f3dff;font-size:0.97rem;text-decoration:underline;">View in Google Calendar</a>
+            </div>
+          </li>
+          <li style="background:#fff;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.2rem;box-shadow:0 2px 8px #0001;display:flex;align-items:center;gap:1rem;">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+            <div style="flex:1;">
+              <div class="event-title" style="font-weight:600;color:#23223a;">Project Review</div>
+              <div class="event-time" style="color:#888;font-size:0.95rem;">2:00 PM - 3:00 PM</div>
+              <a href="https://calendar.google.com" target="_blank" style="color:#3f3dff;font-size:0.97rem;text-decoration:underline;">View in Google Calendar</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navClose = document.getElementById('nav-close');
+    const sidebar = document.getElementById('sidebar');
+    let sidebarOpen = false;
+    function setSidebar(open) {
+      sidebarOpen = open;
+      if (open) {
+        sidebar.style.transform = 'translateX(0)';
+      } else {
+        sidebar.style.transform = 'translateX(100%)';
+      }
+    }
+    navToggle.addEventListener('click', () => setSidebar(true));
+    navClose.addEventListener('click', () => setSidebar(false));
+    function checkScreen() {
+      setSidebar(false);
+    }
+    window.addEventListener('resize', checkScreen);
+    checkScreen();
+  </script>
+</body>
+</html> 

@@ -1,0 +1,164 @@
+/* Brand Colors */
+:root {
+  --primary-red: #c71c41;
+  --dark-blue: #2c2b41;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--white);
+  color: var(--dark-blue);
+}
+
+.header {
+  background: var(--dark-blue);
+  color: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.sidebar {
+  background: var(--dark-blue);
+  color: var(--white);
+  width: 220px;
+  height: 100vh;
+  position: fixed;
+  top: 60px;
+  left: 0;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  transition: width 0.3s;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+  padding: 1rem 0.5rem;
+  overflow-x: hidden;
+}
+
+.sidebar.collapsed a {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.sidebar .icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.sidebar.collapsed .icon + span {
+  display: none;
+}
+
+.sidebar a {
+  position: relative;
+}
+
+.sidebar.collapsed a:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 110%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #222;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  z-index: 100;
+}
+
+.main-content {
+  margin-left: 220px;
+  margin-top: 60px;
+  padding: 2rem;
+  min-height: calc(100vh - 60px);
+  background: var(--white);
+  color: var(--dark-blue);
+}
+
+.main-content.expanded {
+  margin-left: 60px;
+  transition: margin-left 0.3s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sidebar a {
+  color: #b0c4d6;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+  background: var(--primary-red);
+  color: var(--white);
+}
+
+button, .btn {
+  background: var(--primary-red);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover, .btn:hover {
+  background: #a81a36;
+}
+
+input, textarea {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.7rem;
+}
+
+/* Accent backgrounds for cards, etc. */
+.card, .channels-container, .attendance-container, .meetings-container, .notifications-container {
+  background: var(--white);
+  color: var(--dark-blue);
+}
+
+/* Footer */
+footer, .footer {
+  background: var(--dark-blue);
+  color: var(--white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 60px;
+    padding: 1rem 0.5rem;
+  }
+  .main-content {
+    margin-left: 60px;
+    padding: 1rem;
+  }
+  .header {
+    padding: 1rem;
+  }
+} 

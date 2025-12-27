@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Channels & Community Hub - All In One App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #181924 0%, #23223a 100%);
+      color: #f5f5fa;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .slack-root {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+    /* Sidebar */
+    .slack-sidebar {
+      width: 280px;
+      background: linear-gradient(160deg, #211f35 60%, #2c2b41 100%);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      border-right: 1.5px solid #2c2b41;
+      z-index: 2;
+      box-shadow: 2px 0 16px #0002;
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 70px;
+      border-bottom: 1.5px solid #2c2b41;
+      background: #23223a;
+      box-shadow: 0 2px 8px #0002;
+    }
+    .sidebar-logo img {
+      height: 44px;
+      border-radius: 10px;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.2rem 0.7rem 0.7rem 0.7rem;
+    }
+    .sidebar-nav-btn {
+      background: none;
+      border: none;
+      color: #b0b0b8;
+      font-size: 1.5rem;
+      padding: 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      position: relative;
+    }
+    .sidebar-nav-btn.active, .sidebar-nav-btn:hover {
+      background: #28263e;
+      color: #fff;
+      box-shadow: 0 2px 8px #7b3ff233;
+    }
+    .sidebar-section {
+      margin: 1.2rem 0 0.7rem 0;
+      padding: 0 1rem;
+    }
+    .sidebar-section-title {
+      color: #b0b0b8;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sidebar-section-title .collapse-arrow {
+      font-size: 1.1rem;
+      margin-left: 0.5rem;
+      transition: transform 0.2s;
+    }
+    .sidebar-section.collapsed .sidebar-list,
+    .sidebar-section.collapsed .sidebar-search,
+    .sidebar-section.collapsed .sidebar-add-btn {
+      display: none;
+    }
+    .sidebar-section.collapsed .collapse-arrow {
+      transform: rotate(-90deg);
+    }
+    .sidebar-search {
+      width: 100%;
+      background: #23223a;
+      border: none;
+      border-radius: 8px;
+      color: #f5f5fa;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 4px #0001;
+    }
+    .sidebar-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .sidebar-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      color: #f5f5fa;
+      cursor: pointer;
+      transition: background 0.15s;
+      position: relative;
+      min-height: 38px;
+    }
+    .sidebar-list li.active, .sidebar-list li:hover {
+      background: #28263e;
+      color: #7b3ff2;
+      box-shadow: 0 2px 8px #7b3ff233;
+    }
+    .sidebar-list .unread-badge {
+      background: #c71c41;
+      color: #fff;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 0.1rem 0.5rem;
+      margin-left: auto;
+      font-weight: 700;
+      box-shadow: 0 1px 4px #c71c4133;
+    }
+    .sidebar-list .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #28263e;
+      box-shadow: 0 1px 4px #0002;
+    }
+    .sidebar-add-btn {
+      background: linear-gradient(90deg, #7b3ff2 60%, #c71c41 100%);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 0.5rem 1.2rem;
+      margin: 0.7rem 1rem 0.7rem 1rem;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      width: calc(100% - 2rem);
+      box-shadow: 0 2px 8px #7b3ff233;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      justify-content: center;
+    }
+    .sidebar-add-btn:hover { background: linear-gradient(90deg, #c71c41 60%, #7b3ff2 100%); }
+    /* Main chat area */
+    .slack-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #181924 0%, #23223a 100%);
+      min-width: 0;
+      height: 100vh;
+      position: relative;
+    }
+    .slack-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 2rem 1.2rem 1.5rem;
+      background: #23223a;
+      border-bottom: 1.5px solid #2c2b41;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+      min-height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px #0002;
+    }
+    .slack-header .header-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .slack-header .header-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 1rem;
+    }
+    .slack-header .header-actions button {
+      background: none;
+      border: none;
+      color: #b0b0b8;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .slack-header .header-actions button:hover {
+      color: #fff;
+    }
+    .slack-chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      background: linear-gradient(135deg, #181924 0%, #23223a 100%);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    /* Message input bar */
+    .slack-input-bar {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #23223a;
+      padding: 1rem 2.5rem 1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1.5px solid #2c2b41;
+      box-shadow: 0 -2px 8px #0002;
+    }
+    .slack-input-bar input[type="text"] {
+      flex: 1;
+      background: #181924;
+      border: none;
+      border-radius: 16px;
+      color: #f5f5fa;
+      font-size: 1.08rem;
+      padding: 0.8rem 1.2rem;
+      outline: none;
+      box-shadow: 0 1px 4px #0001;
+    }
+    .slack-input-bar button {
+      background: none;
+      border: none;
+      color: #b0b0b8;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: color 0.15s;
+      border-radius: 8px;
+      padding: 0.5rem;
+    }
+    .slack-input-bar button:hover {
+      color: #7b3ff2;
+      background: #28263e;
+    }
+    /* Sample message style */
+    .slack-message {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.2rem;
+      background: #23223a;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+      position: relative;
+      transition: background 0.15s;
+    }
+    .slack-message:hover {
+      background: #28263e;
+    }
+    .slack-message .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-top: 0.2rem;
+      border: 2px solid #28263e;
+    }
+    .slack-message-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .slack-message-header {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .slack-message-header .timestamp {
+      color: #b0b0b8;
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+    .slack-message-body {
+      font-size: 1.08rem;
+      margin: 0.3rem 0 0.2rem 0;
+      color: #f5f5fa;
+    }
+    .slack-message-actions {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 0.2rem;
+    }
+    .slack-message-actions button {
+      background: none;
+      border: none;
+      color: #b0b0b8;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 0.2rem 0.5rem;
+      transition: color 0.15s, background 0.15s;
+    }
+    .slack-message-actions button:hover {
+      color: #7b3ff2;
+      background: #28263e;
+    }
+    /* Responsive */
+    @media (max-width: 900px) {
+      .slack-sidebar { width: 70px; }
+      .sidebar-logo img { height: 32px; }
+      .sidebar-nav-btn span { display: none; }
+      .sidebar-section, .sidebar-section-title, .sidebar-add-btn { display: none; }
+      .sidebar-list li { font-size: 0.95rem; }
+      .slack-header { font-size: 1rem; }
+      .slack-input-bar { padding: 0.7rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="slack-root">
+    <!-- Sidebar -->
+    <nav class="slack-sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/Logo.png" alt="Global Citizenship Foundation Logo">
+      </div>
+      <div class="sidebar-nav">
+        <button class="sidebar-nav-btn active" title="Home"><span>🏠</span> <span>Home</span></button>
+        <button class="sidebar-nav-btn" title="DMs"><span>💬</span> <span>DMs</span></button>
+        <button class="sidebar-nav-btn" title="Activity"><span>🔔</span> <span>Activity</span></button>
+        <button class="sidebar-nav-btn" title="Later"><span>⏰</span> <span>Later</span></button>
+        <button class="sidebar-nav-btn" title="Canvases"><span>📝</span> <span>Canvases</span></button>
+        <button class="sidebar-nav-btn" title="More"><span>⋯</span> <span>More</span></button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Channels</div>
+        <input class="sidebar-search" type="text" placeholder="Find a channel...">
+        <ul class="sidebar-list" id="sidebar-channels">
+          <!-- Channels will be rendered here by JS -->
+        </ul>
+        <button class="sidebar-add-btn" id="add-channel-btn">+ Add Channel</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Direct Messages</div>
+        <input class="sidebar-search" type="text" placeholder="Find a DM...">
+        <ul class="sidebar-list" id="sidebar-dms">
+          <!-- DMs will be rendered here by JS -->
+        </ul>
+        <button class="sidebar-add-btn" id="add-dm-btn">+ New DM</button>
+      </div>
+    </nav>
+    <!-- Main chat area -->
+    <main class="slack-main">
+      <div class="slack-header">
+        <span class="header-title" id="chat-header-title"># General</span>
+        <div class="header-actions">
+          <button title="Channel Info">ℹ️</button>
+          <button title="Pin">📌</button>
+          <button title="More">⋯</button>
+        </div>
+      </div>
+      <div class="slack-chat" id="slack-chat">
+        <!-- Sample messages -->
+        <div class="slack-message">
+          <img class="avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alex">
+          <div class="slack-message-content">
+            <div class="slack-message-header">Alex <span class="timestamp">10:15 AM</span></div>
+            <div class="slack-message-body">Welcome to the new Slack-inspired chat! 🎉</div>
+            <div class="slack-message-actions">
+              <button title="Add emoji">😊</button>
+              <button title="Reply">💬</button>
+              <button title="Edit">✏️</button>
+              <button title="Delete">🗑️</button>
+            </div>
+          </div>
+        </div>
+        <div class="slack-message">
+          <img class="avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah">
+          <div class="slack-message-content">
+            <div class="slack-message-header">Sarah <span class="timestamp">10:17 AM</span></div>
+            <div class="slack-message-body">Thanks Alex! This looks amazing. 🚀</div>
+            <div class="slack-message-actions">
+              <button title="Add emoji">😊</button>
+              <button title="Reply">💬</button>
+              <button title="Edit">✏️</button>
+              <button title="Delete">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Message input bar -->
+      <div class="slack-input-bar">
+        <button title="Add emoji">😊</button>
+        <input type="text" placeholder="Message #General...">
+        <button title="Attach file">📎</button>
+        <button title="Send">➤</button>
+      </div>
+    </main>
+  </div>
+  <!-- Scripts for dynamic rendering will be added in the next steps -->
+</body>
+</html> 

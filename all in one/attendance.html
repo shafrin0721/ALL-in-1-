@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance - All In One App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === Global Styles === */
+    body {
+      background: #f9f9fb;
+      font-family: 'Inter', sans-serif;
+    }
+    /* === Main Content Layout === */
+    .main-content {
+      width: 100%;
+      max-width: 700px;
+      margin: 2rem auto 2rem auto;
+      padding: 0 2vw;
+      box-sizing: border-box;
+    }
+    /* === Card Style === */
+    .attendance-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px #0002;
+      padding: 2rem 2rem 1.5rem 2rem;
+      margin-bottom: 2rem;
+    }
+    /* === Header/Profile Section === */
+    .attendance-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .attendance-header .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #e6e9f5;
+      object-fit: cover;
+    }
+    .attendance-header .user-info {
+      font-size: 1.1rem;
+    }
+    .attendance-header .user-info strong {
+      font-size: 1.2rem;
+    }
+    /* === Status Row === */
+    .attendance-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .attendance-status .status {
+      color: #1bbf6b;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .attendance-status .check-out-btn {
+      background: #c71c41;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0001;
+      transition: background 0.2s;
+    }
+    .attendance-status .check-out-btn:hover {
+      background: #a81a36;
+    }
+    /* === Performance Metrics === */
+    .performance-metrics {
+      margin-bottom: 2rem;
+    }
+    .performance-metrics .metric {
+      margin-bottom: 1.1rem;
+    }
+    .performance-metrics .metric-label {
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+      font-weight: 500;
+    }
+    .performance-metrics .metric-bar {
+      background: #e6e9f5;
+      border-radius: 6px;
+      height: 8px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .performance-metrics .metric-bar-inner {
+      height: 8px;
+      border-radius: 6px;
+    }
+    .metric-bar-completion { background: #3f3dff; width: 85%; }
+    .metric-bar-participation { background: #1bbf6b; width: 92%; }
+    .metric-bar-engagement { background: #a259ff; width: 78%; }
+    .performance-metrics .metric-value {
+      float: right;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-left: 1rem;
+    }
+    /* === Standups Section === */
+    .standups-section {
+      margin-bottom: 2rem;
+    }
+    .standups-list {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px #0001;
+      padding: 1.2rem 1rem;
+    }
+    .standup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .standup-row:last-child {
+      border-bottom: none;
+    }
+    .standup-title {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .standup-status {
+      font-size: 0.98rem;
+      color: #888;
+    }
+    .standup-status.active { color: #1bbf6b; font-weight: 600; }
+    .standup-status.pending { color: #f59e42; font-weight: 600; }
+    .standup-status.completed { color: #2563eb; font-weight: 600; }
+    .standup-action-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.4rem 1.2rem;
+      box-shadow: 0 1px 4px #0001;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .standup-action-btn[disabled], .standup-action-btn:disabled {
+      background: #e0e0e0;
+      color: #888;
+      cursor: not-allowed;
+    }
+    .standups-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.7rem;
+    }
+    .standups-header .view-all {
+      color: #2563eb;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    @media (max-width: 800px) {
+      .main-content, .attendance-card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav" style="display:flex;align-items:center;gap:1rem;padding:1.2rem 2rem 1.2rem 1.5rem;background:#fff;border-bottom:3px solid #c71c41;position:relative;">
+    <img src="assets/Logo.png" alt="Global Citizenship Foundation Logo" class="logo" style="height:38px;">
+    <span style="flex:1"></span>
+    <input type="text" placeholder="Search anything..." style="padding:0.7rem 1.2rem;border-radius:10px;border:1px solid #e0e0e0;width:340px;max-width:40vw;font-size:1rem;">
+    <button style="background:none;border:none;margin-left:1.2rem;cursor:pointer;"><svg width="24" height="24" fill="none" stroke="#2c2b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></button>
+    <div style="display:flex;align-items:center;gap:0.7rem;margin-left:1.2rem;">
+      <span style="font-weight:600;" id="user-name-nav">Alex</span>
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" style="height:38px;width:38px;border-radius:50%;">
+      <button id="logout-btn" style="background:#fff;color:#c71c41;border:1px solid #c71c41;border-radius:6px;padding:0.4rem 1rem;font-weight:600;cursor:pointer;">Logout</button>
+      <button id="nav-toggle" aria-label="Toggle navigation" style="background:none;border:none;cursor:pointer;padding:0 0 0 1rem;display:flex;align-items:center;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2c2b41" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+  <nav id="sidebar" style="position:fixed;top:0;right:0;height:100vh;width:260px;background:#fff;box-shadow:-2px 0 12px #0001;z-index:100;transition:transform 0.25s cubic-bezier(.4,2,.6,1);transform:translateX(100%);display:flex;flex-direction:column;">
+    <div style="height:80px;display:flex;align-items:center;justify-content:flex-end;padding:0 1rem;">
+      <button id="nav-close" aria-label="Close navigation" style="background:none;border:none;cursor:pointer;padding:0;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2c2b41" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <a href="home.html" data-tooltip="Home" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;font-weight:600;"><span style="margin-right:1rem;">🏠</span>Home</a>
+    <a href="dashboard.html" data-tooltip="Dashboard" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">📊</span>Dashboard</a>
+    <a href="meetings.html" data-tooltip="Meetings" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">📅</span>Meetings</a>
+    <a href="tasks.html" data-tooltip="Tasks" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">✅</span>Tasks</a>
+    <a href="standups.html" data-tooltip="Standups" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">📝</span>Standups</a>
+    <a href="profile.html" data-tooltip="Profile" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">👤</span>Profile</a>
+    <a href="notifications.html" data-tooltip="Notifications" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">🔔</span>Notifications</a>
+    <a href="admin.html" data-tooltip="Admin" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">⚙️</span>Admin</a>
+    <a href="attendance.html" class="active" data-tooltip="Attendance" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">🕒</span>Attendance</a>
+    <a href="channels.html" data-tooltip="Channels" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">#</span>Channels</a>
+    <a href="knowledge.html" data-tooltip="Knowledge" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">📚</span>Knowledge</a>
+    <a href="ai-powered.html" data-tooltip="AI Powered" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">🤖</span>AI Powered</a>
+    <a href="login.html" data-tooltip="Login" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">🔑</span>Login</a>
+    <a href="register.html" data-tooltip="Register" style="display:flex;align-items:center;padding:1rem 1.5rem;color:#2c2b41;text-decoration:none;"><span style="margin-right:1rem;">📝</span>Register</a>
+  </nav>
+  <!-- Main attendance card -->
+  <main class="main-content">
+    <section class="attendance-card">
+      <!-- Profile/Header -->
+      <div class="attendance-header">
+        <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Alex" class="avatar">
+        <div class="user-info">
+          <div><strong>Alex</strong></div>
+          <div>UI Designer</div>
+        </div>
+      </div>
+      <!-- Status Row -->
+      <div class="attendance-status">
+        <div>Today's Status</div>
+        <div>Check-in Time: <strong>09:00 AM</strong></div>
+        <div>Duration: <strong>6h 30m</strong></div>
+        <div class="status">Active</div>
+        <button class="check-out-btn">Check-out</button>
+      </div>
+      <!-- Performance Metrics -->
+      <div class="performance-metrics">
+        <div class="metric">
+          <div class="metric-label">Task Completion <span class="metric-value" style="color:#3f3dff;">85%</span></div>
+          <div class="metric-bar"><div class="metric-bar-inner metric-bar-completion"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Standup Participation <span class="metric-value" style="color:#1bbf6b;">92%</span></div>
+          <div class="metric-bar"><div class="metric-bar-inner metric-bar-participation"></div></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Engagement Score <span class="metric-value" style="color:#a259ff;">78%</span></div>
+          <div class="metric-bar"><div class="metric-bar-inner metric-bar-engagement"></div></div>
+        </div>
+      </div>
+      <!-- Standups Section -->
+      <div class="standups-section">
+        <div class="standups-header">
+          <span style="font-weight:600;font-size:1.1rem;">Standups</span>
+          <a href="#" class="view-all">View All</a>
+        </div>
+        <div class="standups-list">
+          <div class="standup-row">
+            <div class="standup-title"><svg width="22" height="22" fill="none" stroke="#2c2b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/></svg>Daily Standup <span class="standup-status active">Due in 2 hours</span></div>
+            <button class="standup-action-btn" onclick="window.open('https://dailyupdates.paperform.co/', '_blank')">Submit</button>
+          </div>
+          <div class="standup-row">
+            <div class="standup-title"><svg width="22" height="22" fill="none" stroke="#2c2b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/></svg>Weekly Update <span class="standup-status pending">Due in 2 days</span></div>
+            <button class="standup-action-btn" onclick="window.open('https://introspect.paperform.co/', '_blank')">Submit</button>
+          </div>
+          <div class="standup-row">
+            <div class="standup-title"><svg width="22" height="22" fill="none" stroke="#2c2b41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="14" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/></svg>Monthly Review <span class="standup-status completed">Completed</span></div>
+            <button class="standup-action-btn" onclick="window.open('https://update.paperform.co/', '_blank')" style="background: #1bbf6b;">Review</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer: same as dashboard -->
+  <footer style="background:#2c2b41;color:#fff;padding:3rem 3vw 2rem 3vw;display:flex;align-items:flex-start;gap:2.5rem;flex-wrap:wrap;">
+    <div style="flex:2;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
+      <div>
+        <div style="font-weight:600;margin-bottom:0.7rem;">Home Dashboard</div>
+        <div style="color:#b0b0b8;font-size:1rem;">User Profiles<br>Channels & Community Hub<br>Meetings & Events<br>Admin Panel</div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:0.7rem;">Submitting Updates</div>
+        <div style="color:#b0b0b8;font-size:1rem;">Help Center<br>Knowledge Base<br>Task Management</div>
+      </div>
+      <div>
+        <div style="font-weight:600;margin-bottom:0.7rem;">Smart Features</div>
+        <div style="color:#b0b0b8;font-size:1rem;">Notifications<br>Integrations<br>Authentication</div>
+      </div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <img src="assets/Logo.png" alt="Global Citizenship Foundation Logo" style="background:#fff;border-radius:10px;padding:1.2rem 2.5rem;max-width:180px;max-height:80px;margin-bottom:1.2rem;">
+    </div>
+  </footer>
+  <div style="background:#2c2b41;color:#b0b0b8;text-align:center;padding:1rem 0;font-size:1rem;">© 2024 All In One App. All rights reserved.</div>
+  <script>
+    // Check if user is logged in
+    const token = localStorage.getItem('jwt_token');
+    if (!token) {
+      window.location.href = 'login.html';
+    }
+
+    // Fetch user profile and attendance data
+    async function loadUserData() {
+      try {
+        // Get user profile
+        const profileResponse = await fetch('http://localhost:3000/api/auth/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (profileResponse.ok) {
+          const profileData = await profileResponse.json();
+          updateUserInfo(profileData.user);
+        }
+
+        // Get today's attendance
+        const attendanceResponse = await fetch('http://localhost:3000/api/attendance/today', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (attendanceResponse.ok) {
+          const attendanceData = await attendanceResponse.json();
+          updateAttendanceStatus(attendanceData);
+        }
+      } catch (error) {
+        console.error('Error loading data:', error);
+      }
+    }
+
+    function updateUserInfo(user) {
+      const userNameElement = document.getElementById('user-name-nav');
+      const userRoleElement = document.querySelector('.user-info div:last-child');
+      if (userNameElement) userNameElement.textContent = user.name;
+      if (userRoleElement) userRoleElement.textContent = user.role;
+    }
+
+    function updateAttendanceStatus(data) {
+      const statusElement = document.querySelector('.status');
+      const checkOutBtn = document.querySelector('.check-out-btn');
+      
+      if (data.status === 'active') {
+        if (statusElement) statusElement.textContent = 'Active';
+        if (checkOutBtn) {
+          checkOutBtn.textContent = 'Check-out';
+          checkOutBtn.onclick = handleCheckOut;
+        }
+      } else if (data.status === 'completed') {
+        if (statusElement) statusElement.textContent = 'Completed';
+        if (checkOutBtn) {
+          checkOutBtn.textContent = 'Checked Out';
+          checkOutBtn.disabled = true;
+        }
+      } else {
+        if (statusElement) statusElement.textContent = 'Not Checked In';
+        if (checkOutBtn) {
+          checkOutBtn.textContent = 'Check-in';
+          checkOutBtn.onclick = handleCheckIn;
+        }
+      }
+    }
+
+    async function handleCheckIn() {
+      try {
+        const response = await fetch('http://localhost:3000/api/attendance/check-in', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (response.ok) {
+          loadUserData(); // Refresh data
+        } else {
+          alert('Check-in failed. Please try again.');
+        }
+      } catch (error) {
+        alert('Network error. Please try again.');
+      }
+    }
+
+    async function handleCheckOut() {
+      try {
+        const response = await fetch('http://localhost:3000/api/attendance/check-out', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (response.ok) {
+          loadUserData(); // Refresh data
+        } else {
+          alert('Check-out failed. Please try again.');
+        }
+      } catch (error) {
+        alert('Network error. Please try again.');
+      }
+    }
+
+    // Load data when page loads
+    loadUserData();
+
+    // Logout functionality
+    document.getElementById('logout-btn').onclick = function() {
+      localStorage.removeItem('jwt_token');
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    };
+
+    // Navigation sidebar code (existing)
+    const navToggle = document.getElementById('nav-toggle');
+    const navClose = document.getElementById('nav-close');
+    const sidebar = document.getElementById('sidebar');
+    let sidebarOpen = false;
+    function setSidebar(open) {
+      sidebarOpen = open;
+      if (open) {
+        sidebar.style.transform = 'translateX(0)';
+      } else {
+        sidebar.style.transform = 'translateX(100%)';
+      }
+    }
+    navToggle.addEventListener('click', () => setSidebar(true));
+    navClose.addEventListener('click', () => setSidebar(false));
+    function checkScreen() {
+      setSidebar(false);
+    }
+    window.addEventListener('resize', checkScreen);
+    checkScreen();
+  </script>
+</body>
+</html> 

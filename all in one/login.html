@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - All In One App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-container { display: flex; min-height: 100vh; }
+    .login-illustration { flex: 1; background: #e6e9f5; display: flex; align-items: center; justify-content: center; }
+    .login-illustration img { width: 80%; max-width: 350px; border-radius: 12px; box-shadow: 0 4px 24px #0001; }
+    .login-form-section { flex: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .login-form { width: 100%; max-width: 350px; }
+    .login-form h2 { margin-bottom: 1.5rem; }
+    .login-form label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+    .login-form input[type="email"], .login-form input[type="password"] { width: 100%; padding: 0.7rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 6px; }
+    .login-form .form-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .login-form .form-row label { margin-bottom: 0; font-weight: 400; }
+    .login-form button { width: 100%; padding: 0.7rem; background: #3f3dff; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: 1rem; }
+    .login-form .google-btn { background: #fff; color: #222; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .login-form .google-btn img { width: 20px; }
+    .login-form .form-footer { text-align: center; margin-top: 1rem; font-size: 0.95rem; }
+    .login-form .form-footer a { color: #3f3dff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-illustration">
+      <!-- Placeholder office image -->
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Office Illustration">
+    </div>
+    <div class="login-form-section">
+      <form class="login-form">
+        <h2>Welcome to Dashboard</h2>
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="Enter your email" required>
+        <button type="submit">Sign In</button>
+        <!-- Google Sign-In Button -->
+        <div id="g_id_onload"
+             data-client_id="YOUR_GOOGLE_CLIENT_ID"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="handleGoogleSignIn"image.png
+             data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-shape="rectangular"
+             data-theme="outline"
+             data-text="signin_with"
+             data-size="large"
+             data-logo_alignment="left">
+        </div>
+        <div class="form-footer">Don't have an account? <a href="register.html">Register</a></div>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.querySelector('.login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) {
+        alert('Please enter your email.');
+        return;
+      }
+      try {
+        const response = await fetch('http://localhost:3000/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await response.json();
+        if (response.ok && data.token) {
+          localStorage.setItem('jwt_token', data.token);
+          // Optionally store user info
+          localStorage.setItem('user', JSON.stringify(data.user));
+          // Redirect to dashboard or attendance page
+          window.location.href = 'dashboard.html';
+        } else {
+          alert(data.message || 'Login failed. Please check your email.');
+        }
+      } catch (err) {
+        alert('Network error. Please try again later.');
+      }
+    });
+  </script>
+  <script>
+    function handleGoogleSignIn(response) {
+      // Decode the JWT to get the user's email
+      const id_token = response.credential;
+      const payload = JSON.parse(atob(id_token.split('.')[1]));
+      const email = payload.email;
+      if (email.endsWith('@globalcitizenshipfoundation.org')) {
+        localStorage.setItem('jwt_token', id_token);
+        localStorage.setItem('user', JSON.stringify({ email }));
+        window.location.href = 'dashboard.html';
+      } else {
+        alert('Please use your work email to sign in.');
+      }
+    }
+  </script>
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navClose = document.getElementById('nav-close');
+    const sidebar = document.getElementById('sidebar');
+    let sidebarOpen = false;
+    function setSidebar(open) {
+      sidebarOpen = open;
+      if (open) {
+        sidebar.style.transform = 'translateX(0)';
+      } else {
+        sidebar.style.transform = 'translateX(100%)';
+      }
+    }
+    navToggle.addEventListener('click', () => setSidebar(true));
+    navClose.addEventListener('click', () => setSidebar(false));
+    function checkScreen() {
+      setSidebar(false);
+    }
+    window.addEventListener('resize', checkScreen);
+    checkScreen();
+  </script>
+</body>
+</html> 

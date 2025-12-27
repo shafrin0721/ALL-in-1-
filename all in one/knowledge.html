@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowledge Hub - All In One App</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .knowledge-container { max-width: 1000px; margin: 2rem auto; background: var(--white); border-radius: 14px; box-shadow: 0 2px 16px #0001; padding: 2rem; }
+    .knowledge-header { margin-bottom: 2rem; }
+    .featured-resources { margin-bottom: 2rem; }
+    .featured-resources h3 { margin-bottom: 1rem; }
+    .featured-list { display: flex; gap: 2rem; }
+    .featured-card { background: #f4f6f8; border-radius: 10px; padding: 1rem 1.5rem; flex: 1; }
+    .featured-card h4 { margin: 0 0 0.5rem 0; }
+    .browse-category { margin-bottom: 2rem; }
+    .browse-category h3 { margin-bottom: 1rem; }
+    .category-list { display: flex; gap: 2rem; }
+    .category-col { flex: 1; }
+    .category-col ul { list-style: none; padding: 0; }
+    .category-col li { margin-bottom: 0.7rem; }
+  </style>
+</head>
+<body>
+  <div class="knowledge-container">
+    <div class="knowledge-header">
+      <h2>Knowledge Hub</h2>
+      <input type="text" placeholder="Search for articles, guides, and documentation..." style="width:100%;padding:0.7rem;border-radius:6px;border:1px solid #ddd;">
+    </div>
+    <div class="featured-resources">
+      <h3>Featured Resources</h3>
+      <div class="featured-list">
+        <div class="featured-card"><h4>Getting Started Guide</h4><p>Complete guide for new users to get started with our platform.</p></div>
+        <div class="featured-card"><h4>API Documentation</h4><p>Technical documentation for developers and integrators.</p></div>
+        <div class="featured-card"><h4>Best Practices</h4><p>Learn about recommended practices and guidelines.</p></div>
+      </div>
+    </div>
+    <div class="browse-category">
+      <h3>Browse by Category</h3>
+      <div class="category-list">
+        <div class="category-col">
+          <h4>Guides</h4>
+          <ul>
+            <li>User Onboarding Guide</li>
+            <li>Account Setup Tutorial</li>
+            <li>Feature Walkthrough</li>
+          </ul>
+        </div>
+        <div class="category-col">
+          <h4>Documentation</h4>
+          <ul>
+            <li>API Reference</li>
+            <li>SDK Documentation</li>
+            <li>Integration Guide</li>
+          </ul>
+        </div>
+        <div class="category-col">
+          <h4>Company Policies</h4>
+          <ul>
+            <li>Privacy Policy</li>
+            <li>Terms of Service</li>
+            <li>Security Guidelines</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const navToggle = document.getElementById('nav-toggle');
+    const navClose = document.getElementById('nav-close');
+    const sidebar = document.getElementById('sidebar');
+    let sidebarOpen = false;
+    function setSidebar(open) {
+      sidebarOpen = open;
+      if (open) {
+        sidebar.style.transform = 'translateX(0)';
+      } else {
+        sidebar.style.transform = 'translateX(100%)';
+      }
+    }
+    navToggle.addEventListener('click', () => setSidebar(true));
+    navClose.addEventListener('click', () => setSidebar(false));
+    function checkScreen() {
+      setSidebar(false);
+    }
+    window.addEventListener('resize', checkScreen);
+    checkScreen();
+  </script>
+</body>
+</html> 
